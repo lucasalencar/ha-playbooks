@@ -57,3 +57,4 @@ Wall switches driving fixed-temperature loads carry the temperature in the frien
 - A destructive action's condition must fail toward NOT acting when the sensor/entity is `unavailable` (native conditions already do this — don't bypass with templates).
 - Cross-signals: TV on = room in use.
 - Vacancy with `for:` (15 min for the whole house) instead of instant "not detected" — sensors don't see someone sitting still.
+- Read a group's member list before using it in a destructive action — groups hide members (e.g. the cats' light inside the room group).
