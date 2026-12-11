@@ -48,6 +48,10 @@ When unsure what a command physically does on the device, check before designing
 - `color_temp_kelvin`, never `color_temp` (mireds removed in 2026.3).
 - For dim bulbs, keep 100% brightness and get coziness from color temperature alone (e.g. fade 3000K → 2200K) — dimming them makes the light nearly invisible.
 
+## Area targets are domain-bound
+
+`light.turn_off` on an area only touches lights — wall switches (`switch.*`) in the same area need their own explicit action. Always list both domains when a shutdown must cover relays too.
+
 ## Name fixed-temperature circuits
 
 Wall switches driving fixed-temperature loads carry the temperature in the friendly name — suffix `quente` or `branca` (e.g. `Luz mesa de jantar quente`). Only the display name; never rename `entity_id` for this.
