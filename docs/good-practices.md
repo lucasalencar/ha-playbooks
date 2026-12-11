@@ -52,6 +52,10 @@ When unsure what a command physically does on the device, check before designing
 
 `light.turn_off` on an area only touches lights — wall switches (`switch.*`) in the same area need their own explicit action. Always list both domains when a shutdown must cover relays too.
 
+## Two-way mirrors need a difference guard
+
+Some devices re-publish their state even when the new value equals the old one, so "writing the same state is silent" is not a safe assumption. In a mirror automation, every branch must also require the other side to be different (`A on` + `B off` → turn on `B`) — otherwise the echo re-triggers the automation and the pair oscillates.
+
 ## Name fixed-temperature circuits
 
 Wall switches driving fixed-temperature loads carry the temperature in the friendly name — suffix `quente` or `branca` (e.g. `Luz mesa de jantar quente`). Only the display name; never rename `entity_id` for this.
