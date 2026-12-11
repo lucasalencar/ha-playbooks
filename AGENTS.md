@@ -28,3 +28,5 @@ After any HA change, improvement, or update, run a brief retrospective before th
 ## Workflow
 
 Re-read config before every write (optimistic locking: the hash changes between reads). Verify after every write by reading back. Never assume entity IDs — inventory via MCP first.
+
+When renaming an entity_id, map all consumers first (`references` on the get); the validator flags the dead ID afterward as a safety net. Prefer full-config replacement (no hash) when optimistic locking conflicts spuriously.
