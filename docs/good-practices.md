@@ -46,6 +46,7 @@ When unsure what a command physically does on the device, check before designing
 - Order: turn off first what stays off, turn on what stays on already with final parameters.
 - `transition` in seconds for changes with someone in the room; scenes apply instantly.
 - `color_temp_kelvin`, never `color_temp` (mireds removed in 2026.3).
+- For dim bulbs, keep 100% brightness and get coziness from color temperature alone (e.g. fade 3000K → 2200K) — dimming them makes the light nearly invisible.
 
 ## Name fixed-temperature circuits
 
