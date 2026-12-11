@@ -66,3 +66,19 @@ Wall switches driving fixed-temperature loads carry the temperature in the frien
 - Cross-signals: TV on = room in use.
 - Vacancy with `for:` (15 min for the whole house) instead of instant "not detected" — sensors don't see someone sitting still.
 - Read a group's member list before using it in a destructive action — groups hide members (e.g. the cats' light inside the room group).
+
+## Flaky mesh: repeat destructive commands
+
+On an unstable mesh, all-off commands get lost silently. Send, wait 5s, send again (commands are idempotent, so repeating is safe). Use mode `restart` so a new press during the delay cancels the pending re-send instead of being swallowed by mode `single`.
+
+## Indicator sync needs quarantine
+
+An "any on?" indicator that follows a behavior automation will resurrect it mid-shutdown: lights turning off one by one look like "something still on". Require the master to have been off for longer than the slowest device report (60s here) before the sync may turn it back on.
+
+## Canonical scenes own the look
+
+One scene per room-moment (`Sala anoitecer`, `Sala madrugada`, `Quarto anoitecer`): automations decide *when* (`scene.turn_on`), the scene decides *how*. A tone change edits one scene instead of every automation. Transitions (fades) stay in automations — they are behavior, not look.
+
+## Verify entities exist before referencing
+
+A dead entity (`ENTITY_NOT_FOUND`, e.g. a device left over from a previous house) copied into a new scene or automation fails silently at runtime. One `get` per referenced entity before writing.
