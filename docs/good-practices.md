@@ -47,6 +47,10 @@ When unsure what a command physically does on the device, check before designing
 - `transition` in seconds for changes with someone in the room; scenes apply instantly.
 - `color_temp_kelvin`, never `color_temp` (mireds removed in 2026.3).
 
+## Name fixed-temperature circuits
+
+Wall switches driving fixed-temperature loads carry the temperature in the friendly name — suffix `quente` or `branca` (e.g. `Luz mesa de jantar quente`). Only the display name; never rename `entity_id` for this.
+
 ## Fail-safe for all-off
 
 - A destructive action's condition must fail toward NOT acting when the sensor/entity is `unavailable` (native conditions already do this — don't bypass with templates).
