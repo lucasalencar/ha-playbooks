@@ -82,3 +82,15 @@ One scene per room-moment (`Sala anoitecer`, `Sala madrugada`, `Quarto anoitecer
 ## Verify entities exist before referencing
 
 A dead entity (`ENTITY_NOT_FOUND`, e.g. a device left over from a previous house) copied into a new scene or automation fails silently at runtime. One `get` per referenced entity before writing.
+
+## Match trigger domain to the sensor
+
+An area `motion.detected` trigger never fires for an `occupancy` sensor — different domains. Five traces, zero runs, all logic correct. Before debugging branches, confirm the trigger actually sees the sensor (check traces for the trigger firing at all).
+
+## Snapshots must cover wall switches too
+
+A "restore as it was" snapshot that only captures smart lights leaves wall relays out — the room comes back half-lit. Snapshot the full look (lights + switches + outlets the scene touches).
+
+## Manual beats auto, with quarantine
+
+After a manual all-off, presence must stay quiet for a while (10 min here) before auto-on resumes. Without the quarantine, the sensor re-lights the room the user just darkened on purpose.
