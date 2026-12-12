@@ -94,3 +94,7 @@ A "restore as it was" snapshot that only captures smart lights leaves wall relay
 ## Manual beats auto, with quarantine
 
 After a manual all-off, presence must stay quiet for a while (10 min here) before auto-on resumes. Without the quarantine, the sensor re-lights the room the user just darkened on purpose.
+
+## Master buttons are time-aware
+
+A room master ("mestre"/"apagão" button: on = light, off = all off) never turns on a fixed look. On-press picks the scene for the current moment (evening scene vs madrugada dim), the same way scheduled automations do. A master is a smart light that knows what time it is.
