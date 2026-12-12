@@ -27,6 +27,6 @@ After any HA change, improvement, or update, run a brief retrospective before th
 
 ## Workflow
 
-Re-read config before every write (optimistic locking: the hash changes between reads). Verify after every write by reading back. Never assume entity IDs — inventory via MCP first. Verify trigger devices (`ha_get_device`) before editing: a friendly name can hide a different device (wireless button vs wall panel).
+Re-read config before every write (optimistic locking: the hash changes between reads). Verify after every write by reading back. Never assume entity IDs — inventory via MCP first. Verify trigger devices (`ha_get_device`) before editing: a friendly name can hide a different device (wireless button vs wall panel). Run a premortem on every proposal: explore failing/annoying daily-use scenarios and warn the user before applying.
 
 When renaming an entity_id, map all consumers first (`references` on the get); the validator flags the dead ID afterward as a safety net. Prefer full-config replacement (no hash) when optimistic locking conflicts spuriously.
