@@ -23,7 +23,7 @@ This is a public repo: never put real household data in `docs/`, `skills/`, comm
 
 ## Learning loop
 
-After any HA change, improvement, or update, run a brief retrospective before the final summary: was there a reusable learning, gotcha, or process? If yes, suggest it in 1-2 lines with the target (`docs/` for knowledge, `skills/` for a repeatable process) and wait for approval. Create or update docs/skills only after the user confirms.
+After any HA change, improvement, or update, proactively suggest a brief retrospective before the final summary — don't wait to be asked. Present reusable learnings as candidates in 1-2 lines each with the target (`docs/` for knowledge, `skills/` for a repeatable process) and wait for approval; the user reviews before anything is recorded. Create or update docs/skills only after the user confirms.
 
 ## Workflow
 
