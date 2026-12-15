@@ -2,6 +2,10 @@
 
 Reference for `ha-automation-audit` merge/remove decisions.
 
+## Automations are code
+
+Treat the house as a codebase: automations are functions, scripts are shared libraries, scenes are constants. Apply the highest standard of software engineering — DRY (one definition of "which climate now", N one-line callers), decoupling (automation-to-automation calls go through scripts, never by simulating a physical button press — button behavior must stay free to evolve without side effects on automations), single responsibility (one automation owns one intent). When a third caller needs the same decision, extract it.
+
 ## Merge signals
 
 - Same trigger, different action per room/time: merge with `trigger_id` + `choose`.
