@@ -103,6 +103,10 @@ After a manual all-off, presence must stay quiet for a while (10 min here) befor
 
 A room master ("mestre"/"apagão" button: on = light, off = all off) never turns on a fixed look. On-press picks the scene for the current moment (evening scene vs madrugada dim), the same way scheduled automations do. A master is a smart light that knows what time it is.
 
+## Mode exits must be testable and non-cancelling
+
+Every mode flag needs a clear, testable way out. Audit exit conditions for contradictions that cancel each other before they can act; avoid conditions that nullify one another.
+
 ## Goal-first design (understand before building)
 
 Never accept a request at face value when the intent behind it is unclear. Before proposing:
