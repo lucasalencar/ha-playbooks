@@ -119,3 +119,5 @@ Never accept a request at face value when the intent behind it is unclear. Befor
 - Physical controls must work on the first press — any design where a press can silently do nothing is rejected.
 
 Every proposal names the exact changes plus the daily-life scenarios where it fails or annoys (stale flags, offline devices, sensor blind spots, mesh loss). Apply only on explicit confirmation. Failures must notify (a mode that silently stops working is a bug, not a limitation).
+
+In the premortem, beyond the failure scenarios, trace the cross-automation impact: list every automation that watches the entities this change writes (wall gang, flag, light, scene), follow the chain initiator → mirrors/syncs → masters/flags → scripts by timestamp/context, and name the intended owner and blast radius at each hop. A room-scoped write amplified by a sync into a house-wide sweep is a design bug — fix scope at the source before approving.
