@@ -30,7 +30,11 @@ Treat the house as a codebase: automations are functions, scripts are shared lib
 - Room with N occupancy sensors: `occupancy.is_not_detected` with `target: [all sensors]` + `behavior: all` (empty only when every sensor is clear). `behavior: any` here means empty when any single sensor clears — wrong for large rooms.
 - Occupied is the mirror: `occupancy.is_detected` with `behavior: any`.
 - Apply the same sensor list everywhere the room's presence is checked (arrival, good-night, away detection, light-on conditions); one stale single-sensor check defeats the second sensor.
-- Whole-house presence = person trackers OR any occupancy sensor (`condition: or`); put the empty-house outcome in `default` so `unknown` trackers fail toward it, not toward lighting the empty house.
+- Whole-house presence = person trackers OR any occupancy sensor (`condition: or`); put the empty-house outcome in `default` so `unknown` trackers fail toward it, not toward lighting the empty house. An above-default light-on rule still needs well-evidenced occupancy (cleared flag, tracked person home, or detected occupancy) — clean guards before removing fallthrough shutdown, or a single cleared condition falsely lights the house.
+
+## Relocation re-audits location, not just the zone
+
+After moving house, re-audit every location dependency — home-zone center/radius, sun times, person/device trackers, arrival/departure guards and away/sleep flags — because a stale center makes an occupied house look empty.
 
 ## Trigger guard per branch
 
