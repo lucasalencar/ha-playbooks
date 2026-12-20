@@ -27,6 +27,6 @@ After any HA change, improvement, or update, run the retrospective skill (`skill
 
 ## Workflow
 
-Re-read config before every write (optimistic locking: the hash changes between reads). Verify after every write by reading back. Never assume entity IDs — inventory via MCP first. Verify trigger devices (`ha_get_device`) before editing: a friendly name can hide a different device (wireless button vs wall panel). Run a premortem on every proposal: explore failing/annoying daily-use scenarios and warn the user before applying.
+Re-read config before every write (optimistic locking: the hash changes between reads). Verify after every write by reading back. Never assume entity IDs — inventory via MCP first. Verify trigger devices (`ha_get_device`) before editing: a friendly name can hide a different device (wireless button vs wall panel). Before any state-changing proposal, run the premortem skill (`skills/ha-premortem/SKILL.md`): restate the goal, enumerate daily-use failure scenarios, and trace cross-automation impact with owner/blast radius per hop — then present and wait for explicit confirmation before applying.
 
 When renaming an entity_id, map all consumers first (`references` on the get); the validator flags the dead ID afterward as a safety net. Prefer full-config replacement (no hash) when optimistic locking conflicts spuriously.
