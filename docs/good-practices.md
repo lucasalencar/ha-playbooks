@@ -64,6 +64,10 @@ When unsure what a command physically does on the device, check before designing
 
 Some devices re-publish their state even when the new value equals the old one, so "writing the same state is silent" is not a safe assumption. In a mirror automation, every branch must also require the other side to be different (`A on` + `B off` → turn on `B`) — otherwise the echo re-triggers the automation and the pair oscillates.
 
+## Mirrors: equality guard + authority, never context filter
+
+A two-way mirror (one logical light, two switches/gangs) stays reliable with three rules: (1) act only when the two sides disagree — compare current states, not who caused the change; success re-triggers then no-op. Filtering by trigger context (`parent_id`) blinds the mirror to changes made by other automations/scenes. (2) Designate an authority side that wins on restart/reconnect/drift; pick the side closer to the load or less prone to spurious reports. (3) Never act when either side is `unavailable`/`unknown`. Prefer `mode: single` + `max_exceeded: silent` so stale queued commands cannot resurrect a superseded state. A blueprint encapsulating this (authority/follower inputs) makes the pattern copy-pasteable across rooms.
+
 ## Name fixed-temperature circuits
 
 Wall switches driving fixed-temperature loads carry the temperature in the friendly name — suffix `quente` or `branca` (e.g. `Luz mesa de jantar quente`). Only the display name; never rename `entity_id` for this.
