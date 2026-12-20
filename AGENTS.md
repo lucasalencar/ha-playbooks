@@ -23,7 +23,7 @@ This is a public repo: never put real household data in `docs/`, `skills/`, comm
 
 ## Learning loop
 
-After any HA change, improvement, or update, proactively suggest a brief retrospective before the final summary — don't wait to be asked. Present reusable learnings as candidates in 1-2 lines each with the target (`docs/` for knowledge, `skills/` for a repeatable process) and wait for approval; the user reviews before anything is recorded. Create or update docs/skills only after the user confirms.
+After any HA change, improvement, or update, run the retrospective skill (`skills/ha-retrospective/SKILL.md`) before the final summary — don't wait to be asked. It extracts reusable, testable learnings, presents them as 1–2 line candidates with targets (`docs/` for knowledge, `skills/` for process), and records only what the user approves. Playbooks commits are auto-approved: apply, commit, push, and report the hash.
 
 ## Workflow
 
