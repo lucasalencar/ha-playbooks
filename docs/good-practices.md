@@ -129,3 +129,11 @@ Never accept a request at face value when the intent behind it is unclear. Befor
 Every proposal names the exact changes plus the daily-life scenarios where it fails or annoys (stale flags, offline devices, sensor blind spots, mesh loss). Apply only on explicit confirmation. Failures must notify (a mode that silently stops working is a bug, not a limitation).
 
 In the premortem, beyond the failure scenarios, trace the cross-automation impact: list every automation that watches the entities this change writes (wall gang, flag, light, scene), follow the chain initiator → mirrors/syncs → masters/flags → scripts by timestamp/context, and name the intended owner and blast radius at each hop. A room-scoped write amplified by a sync into a house-wide sweep is a design bug — fix scope at the source before approving.
+
+## Shared comfort sets: update every consumer
+
+When a light joins a shared set (e.g. a comfort/pet light), update every consumer of that set in the same pass — look scenes, shutdown scripts, and button/aggregate guard lists — not just the entry point that turns it on. An orphan member otherwise survives shutdowns, or blocks first-press guards that do not know it exists.
+
+## Aggregate mirrors must share the master's all-off guard
+
+When adding a light to an "any on" aggregate that mirrors a master, add it to the master automation's "all off" guard in the same pass: otherwise the mirror turns the master on while that light alone is lit, the master's empty-room guard still passes, and it calls the room's scene — lighting the whole room.
